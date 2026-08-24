@@ -1,0 +1,36 @@
+name: Monthly cost check
+
+# Opens an issue on the 1st with last month's episode count and an
+# estimated bill, so a small recurring charge does not get forgotten.
+
+on:
+  schedule:
+    # 13:00 UTC on the 1st: 9am ET in summer, 8am in winter. Close enough
+    # for a monthly nudge, so no DST gate here.
+    - cron: "0 13 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: cost-check
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The episode count comes from the commit log, so a shallow
+          # clone would undercount.
+          fetch-depth: 0
+
+      - name: Tally last month and open an issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          COST_PER_EPISODE: ${{ vars.COST_PER_EPISODE }}
+        run: python scripts/costcheck.py

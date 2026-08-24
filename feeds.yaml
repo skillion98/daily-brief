@@ -1,0 +1,94 @@
+# Daily brief source feeds.
+# Each topic is a segment in the script, in this order.
+# weight: relative airtime hint given to the writer (1 = normal, 2 = lead)
+# season: optional. "in" months get more airtime; outside them, only major news.
+
+topics:
+
+  - id: world
+    name: World News
+    weight: 2
+    feeds:
+      - https://feeds.bbci.co.uk/news/world/rss.xml
+      - https://feeds.npr.org/1004/rss.xml
+      - https://www.aljazeera.com/xml/rss/all.xml
+      - https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en
+
+  - id: us
+    name: US News
+    weight: 2
+    feeds:
+      - https://feeds.npr.org/1003/rss.xml
+      - https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml
+      - https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en
+
+  - id: smg
+    name: ScottsMiracle-Gro
+    weight: 2
+    notes: >
+      Stephen works here. Operational and business news first, but include
+      analyst actions (upgrades, downgrades, price targets) and competitor moves.
+      Earnings and comps matter as business intelligence, not investing advice.
+    feeds:
+      - https://news.google.com/rss/search?q=%22ScottsMiracle-Gro%22+OR+%22Scotts+Miracle-Gro%22+OR+%22Hawthorne+Gardening%22&hl=en-US&gl=US&ceid=US:en
+      - https://news.google.com/rss/search?q=%22Scotts+Miracle-Gro%22+when:7d&hl=en-US&gl=US&ceid=US:en
+
+  - id: siteone
+    name: SiteOne
+    weight: 1
+    feeds:
+      - https://news.google.com/rss/search?q=%22SiteOne+Landscape+Supply%22+OR+%22SiteOne%22+landscape&hl=en-US&gl=US&ceid=US:en
+
+  - id: cpg
+    name: CPG and Home Centers
+    weight: 1
+    notes: >
+      Home Depot, Lowe's, Ace, Tractor Supply, Menards, Walmart. Earnings and
+      comps as they relate to ScottsMiracle-Gro (not as investment ideas), plus
+      merchandising and category trends.
+    feeds:
+      - https://www.retaildive.com/feeds/news/
+      - https://www.grocerydive.com/feeds/news/
+      - https://news.google.com/rss/search?q=%22Home+Depot%22+OR+%22Lowe%27s%22+OR+%22Tractor+Supply%22+comps+OR+earnings+OR+merchandising&hl=en-US&gl=US&ceid=US:en
+      - https://news.google.com/rss/search?q=lawn+and+garden+category+OR+%22garden+center%22+retail+trends&hl=en-US&gl=US&ceid=US:en
+
+  - id: nfl
+    name: NFL - Bengals
+    weight: 2
+    season: [9, 10, 11, 12, 1, 2]
+    feeds:
+      - https://www.cincyjungle.com/rss/index.xml
+      - https://www.espn.com/espn/rss/nfl/news
+      - https://news.google.com/rss/search?q=%22Cincinnati+Bengals%22&hl=en-US&gl=US&ceid=US:en
+
+  - id: cfb
+    name: College Football - Ohio State and West Point
+    weight: 1
+    season: [8, 9, 10, 11, 12, 1]
+    notes: >
+      Always say "West Point", never "Army" or "Army/West Point". Football only
+      for West Point - no other West Point sports.
+    feeds:
+      - https://www.landgrantholyland.com/rss/index.xml
+      - https://www.espn.com/espn/rss/ncf/news
+      - https://news.google.com/rss/search?q=%22Ohio+State%22+football&hl=en-US&gl=US&ceid=US:en
+      - https://news.google.com/rss/search?q=%22Army+Black+Knights%22+football&hl=en-US&gl=US&ceid=US:en
+
+  - id: cbb
+    name: College Basketball - Kentucky Men's
+    weight: 1
+    season: [11, 12, 1, 2, 3, 4]
+    feeds:
+      - https://www.aseaofblue.com/rss/index.xml
+      - https://www.espn.com/espn/rss/ncb/news
+      - https://news.google.com/rss/search?q=%22Kentucky+Wildcats%22+basketball&hl=en-US&gl=US&ceid=US:en
+
+  - id: epl
+    name: Premier League - Liverpool
+    weight: 1
+    season: [8, 9, 10, 11, 12, 1, 2, 3, 4, 5]
+    feeds:
+      - https://www.thisisanfield.com/feed/
+      - https://www.theguardian.com/football/liverpool/rss
+      - https://feeds.bbci.co.uk/sport/football/rss.xml
+      - https://news.google.com/rss/search?q=%22Liverpool+FC%22&hl=en-US&gl=US&ceid=US:en

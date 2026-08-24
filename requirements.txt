@@ -1,0 +1,7 @@
+anthropic>=0.70
+feedparser>=6.0.11
+PyYAML>=6.0.2
+edge-tts>=7.0.0
+mutagen>=1.47
+python-dateutil>=2.9
+tzdata>=2025.1
